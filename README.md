@@ -6,6 +6,8 @@ A fictional restaurant website with a chatbot that answers menu, FAQ, and privat
 
 I built this solo: the website, PDF ingestion, retrieval, the FastAPI backend, and the chat widget.
 
+[Read how I evaluated the chatbot's retrieval](docs/CASE_STUDY.md).
+
 **Stack** · HTML, CSS, and vanilla JavaScript, plus Python, FastAPI, LangChain, MiniLM embeddings, FAISS, and Llama 3.1 8B Instruct via OpenRouter.
 
 ## Key decisions
