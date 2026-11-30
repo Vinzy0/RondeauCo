@@ -1,5 +1,7 @@
 # Rondeau & Co.
 
+<img src="docs/banner.svg" width="100%" alt="Rondeau and Co. is a fictional restaurant site with a chatbot that answers from six bundled PDFs.">
+
 A fictional restaurant website with a chatbot that answers menu, FAQ, and private-event questions using six bundled PDFs.
 
 I built this solo: the website, PDF ingestion, retrieval, the FastAPI backend, and the chat widget.
