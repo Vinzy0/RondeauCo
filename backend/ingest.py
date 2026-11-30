@@ -4,12 +4,13 @@
 # It processes your PDFs and saves a searchable vector store.
 # ============================================================
 
-from pypdf import PdfReader
-from langchain_core.documents import Document
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+import os
+
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
-import os
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pypdf import PdfReader
 
 # ---- CHANGE THIS ----
 PDF_FILES = [
@@ -23,7 +24,7 @@ PDF_FILES = [
 VECTOR_STORE_PATH = "../vector_store"
 # ----------------------
 
-def ingest():
+def build_index():
     all_chunks = []
 
     for pdf_path in PDF_FILES:
@@ -64,11 +65,17 @@ def ingest():
 
     print(f"\nConverting {len(all_chunks)} chunks to vectors...")
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-    vector_store = FAISS.from_documents(all_chunks, embeddings)
+    return FAISS.from_documents(all_chunks, embeddings)
+
+
+def ingest():
+    vector_store = build_index()
+    if vector_store is None:
+        return
     vector_store.save_local(VECTOR_STORE_PATH)
 
     print(f"\n✅ Done! Vector store saved to '{VECTOR_STORE_PATH}'")
-    print(f"Total chunks indexed: {len(all_chunks)}")
+    print(f"Total chunks indexed: {vector_store.index.ntotal}")
 
 if __name__ == "__main__":
     ingest()
