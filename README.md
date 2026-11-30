@@ -12,8 +12,6 @@ A fictional restaurant website with a chatbot that answers menu, FAQ, and privat
 - **Rewrite follow-ups before searching.** The model uses chat history to turn a question like “What about Saturday?” into a search that includes the topic.
 - **Stream the reply.** FastAPI sends source names and answer text as server-sent events so the widget can show the reply as it arrives.
 
-For the data flow and interview practice, see the [study notes](docs/STUDY_NOTES.md).
-
 ## Run locally
 
 You need Python and an OpenRouter API key with access to the configured model. From the repository root, create a virtual environment.
@@ -57,7 +55,3 @@ python -m http.server 5500
 ```
 
 Open [localhost:5500](http://localhost:5500) and ask “What are the main dining room hours on Friday?”
-
-## What the AI got wrong
-
-TODO for Vince to add an example he can verify.
