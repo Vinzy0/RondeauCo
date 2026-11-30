@@ -2,7 +2,7 @@
 
 A fictional restaurant website with a chatbot that answers menu, FAQ, and private-event questions using six bundled PDFs.
 
-**Role** · Solo portfolio project. Vince built the website, PDF ingestion, retrieval, FastAPI backend, and chat widget.
+I built this solo: the website, PDF ingestion, retrieval, the FastAPI backend, and the chat widget.
 
 **Stack** · HTML, CSS, and vanilla JavaScript, plus Python, FastAPI, LangChain, MiniLM embeddings, FAISS, and Llama 3.1 8B Instruct via OpenRouter.
 
