@@ -1,87 +1,63 @@
-# Rondeau & Co. RAG Assistant
+# Rondeau & Co.
 
-A complete Retrieval-Augmented Generation (RAG) chatbot and frontend for a premium restaurant experience.
+A fictional restaurant website with a chatbot that answers menu, FAQ, and private-event questions using six bundled PDFs.
 
-> **Note:** Rondeau & Co. is a fictional restaurant. This is a portfolio project built to demonstrate RAG capabilities and full-stack development.
+**Role** · Solo portfolio project. Vince built the website, PDF ingestion, retrieval, FastAPI backend, and chat widget.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=FastAPI&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-121212?style=for-the-badge&logo=chainlink&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+**Stack** · HTML, CSS, and vanilla JavaScript, plus Python, FastAPI, LangChain, MiniLM embeddings, FAISS, and Llama 3.1 8B Instruct via OpenRouter.
 
-## Overview
+## Key decisions
 
-This project implements a Retrieval-Augmented Generation (RAG) system utilizing **FastAPI**, **LangChain**, and **OpenRouter** to power an intelligent interactive assistant on an upscale restaurant's custom-built website (HTML/CSS/JS). The system ingests authentic restaurant documentation (menus, FAQs, special events) to formulate grounded, concise, and domain-specific answers for customers.
+- **Retrieval-augmented generation (RAG).** FAISS finds relevant PDF excerpts, and the answer prompt asks the model to use those excerpts as its source.
+- **Rewrite follow-ups before searching.** The model uses chat history to turn a question like “What about Saturday?” into a search that includes the topic.
+- **Stream the reply.** FastAPI sends source names and answer text as server-sent events so the widget can show the reply as it arrives.
 
-## Features
-- **Knowledge Base Retrieval**: Accurately queries specific menu items, private event details, and restaurant FAQs from provided source PDFs.
-- **Streaming LLM Responses**: Streams token responses back to the frontend in real-time via Server-Sent Events (SSE).
-- **Topic Restraint**: Enforces guardrails so the assistant exclusively answers questions related to Rondeau & Co., handling off-topic queries gracefully.
-- **Separated Tech Stack**: Distinct frontend and backend layers with clear separation of responsibilities. 
+For the data flow and interview practice, see the [study notes](docs/STUDY_NOTES.md).
 
-## Project Structure
+## Run locally
 
-```
-.
-├── backend/            # FastAPI server & RAG logic
-│   ├── main.py         # Primary API and endpoint setup
-│   ├── ingest.py       # Script to embed and ingest PDF documentation
-│   ├── requirements.txt# Backend dependencies
-│   └── .env            # Environment variables (API keys, settings)
-├── frontend/           # Static HTML/CSS/JS assets
-│   ├── index.html      # Primary landing page and web application
-│   ├── styles.css      # Vanilla CSS styling
-│   ├── script.js       # UI interactions
-│   └── chat.js         # Chatbot communication logic
-├── data/               # Source PDF files used for the knowledge base
-├── docs/               # Source Markdown files
-├── tests/              # Sandbox files and experimental scripts
-└── vector_store/       # FAISS database for generated embeddings
-```
+You need Python and an OpenRouter API key with access to the configured model. From the repository root, create a virtual environment.
 
-## Setup & Run Instructions
-
-### 1. Backend Setup
-
-From the root directory, navigate to the `/backend` folder and install dependencies:
-
-```bash
+```sh
 cd backend
 python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On Mac/Linux:
-source venv/bin/activate
-
-pip install -r requirements.txt
 ```
 
-Ensure you have your `.env` configured inside the `/backend` directory:
+Activate it with `.\venv\Scripts\Activate.ps1` in Windows PowerShell or `source venv/bin/activate` on macOS or Linux. Then install the dependencies.
 
-```env
+```sh
+python -m pip install -r requirements.txt
+```
+
+Create `backend/.env` with these values and keep your API key private.
+
+```dotenv
 OPENROUTER_API_KEY=your_api_key_here
 VECTOR_STORE_PATH=../vector_store
-ALLOWED_ORIGINS=http://localhost:5500, http://127.0.0.1:5500
 ```
 
-> **Note**: To build the vector store (if you add new data), run `python ingest.py` inside the backend directory.
+From `backend/`, **build the FAISS index before starting the API**. A fresh clone needs this step because FastAPI loads the generated index at startup.
 
-Start the FastAPI application:
-
-```bash
-uvicorn main:app --reload
+```sh
+python ingest.py
+python -m uvicorn main:app --reload
 ```
 
-### 2. Frontend Setup
+The widget points to Render by default. Use this `API_BASE` line in your local copy of [frontend/chat.js](frontend/chat.js).
 
-The frontend depends exclusively on HTML, CSS, and JS. All you need is a local development server! 
+```js
+const API_BASE = 'http://127.0.0.1:8000';
+```
 
-- If using **VS Code**, right-click `frontend/index.html` and select **Open with Live Server**.
-- Alternatively, you can run Python's built-in HTTP server:
+From the repository root in a second terminal, serve the website.
 
-```bash
+```sh
 cd frontend
 python -m http.server 5500
 ```
 
-Open your browser to `http://localhost:5500` to view the beautiful landing page and test the embedded Chatbot!
+Open [localhost:5500](http://localhost:5500) and ask “What are the main dining room hours on Friday?”
+
+## What the AI got wrong
+
+TODO for Vince to add an example he can verify.
